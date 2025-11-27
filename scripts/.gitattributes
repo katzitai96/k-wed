@@ -1,0 +1,6 @@
+# Ensure shell scripts have Unix line endings
+*.sh text eol=lf
+
+# Ensure PowerShell scripts have Windows line endings
+*.ps1 text eol=crlf
+

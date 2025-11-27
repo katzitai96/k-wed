@@ -1,0 +1,77 @@
+<div class="event-detail-container">
+  <header class="event-header">
+    <div class="container">
+      <button class="btn btn-secondary" (click)="goBack()">← Back to Dashboard</button>
+    </div>
+  </header>
+
+  <main class="event-main">
+    <div class="container">
+      @if (isLoading) {
+        <div class="loading">
+          <p>Loading event...</p>
+        </div>
+      } @else if (errorMessage) {
+        <div class="error-message alert">
+          {{ errorMessage }}
+        </div>
+      } @else if (event) {
+        <div class="event-content">
+          <div class="event-info">
+            <h1>{{ event.eventName }}</h1>
+            <div class="event-details">
+              <div class="detail">
+                <strong>Date:</strong>
+                <span>{{ event.eventDate | date: 'fullDate' }}</span>
+              </div>
+              <div class="detail">
+                <strong>Location:</strong>
+                <span>{{ event.location }}</span>
+              </div>
+              @if (event.description) {
+                <div class="detail">
+                  <strong>Description:</strong>
+                  <p>{{ event.description }}</p>
+                </div>
+              }
+            </div>
+          </div>
+
+          @if (stats) {
+            <div class="stats-container">
+              <h2>RSVP Statistics</h2>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <span class="stat-label">Total Invited</span>
+                  <span class="stat-value">{{ stats.invited }}</span>
+                </div>
+                <div class="stat-card confirmed">
+                  <span class="stat-label">Confirmed</span>
+                  <span class="stat-value">{{ stats.confirmed }}</span>
+                </div>
+                <div class="stat-card pending">
+                  <span class="stat-label">Pending</span>
+                  <span class="stat-value">{{ stats.pending }}</span>
+                </div>
+                <div class="stat-card declined">
+                  <span class="stat-label">Declined</span>
+                  <span class="stat-value">{{ stats.declined }}</span>
+                </div>
+              </div>
+            </div>
+          }
+
+          <div class="actions">
+            <button class="btn btn-primary" (click)="manageGuests()">
+              Manage Guests
+            </button>
+            <a [routerLink]="['/events', event.id, 'guests', 'import']" class="btn btn-secondary">
+              Import Guests
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </main>
+</div>
+

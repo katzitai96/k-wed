@@ -1,0 +1,12 @@
+node_modules
+dist
+target
+.angular
+.idea
+.vscode
+.vercel
+.venv
+env
+*.log
+
+

@@ -1,0 +1,26 @@
+# Node / Frontend
+node_modules/
+.angular/
+dist/
+
+# Java / Backend
+target/
+.idea/
+.project
+.classpath
+.settings/
+
+# Env & secrets
+.env
+*.local
+env/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+

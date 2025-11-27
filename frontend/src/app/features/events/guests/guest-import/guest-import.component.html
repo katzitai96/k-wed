@@ -1,0 +1,66 @@
+<div class="import-container">
+  <header class="import-header">
+    <div class="container">
+      <button class="btn btn-secondary" (click)="goBack()">← Back to Guests</button>
+    </div>
+  </header>
+
+  <main class="import-main">
+    <div class="container">
+      <div class="import-card">
+        <h1>Import Guests</h1>
+        <p class="instructions">
+          Upload a CSV file with guest information. The file should contain the following columns:
+          <strong>name, phone, groupName, notes</strong>
+        </p>
+
+        <div class="upload-section">
+          <input
+            type="file"
+            accept=".csv"
+            (change)="onFileSelected($event)"
+            #fileInput
+            style="display: none"
+          />
+          <button class="btn btn-secondary" (click)="fileInput.click()" [disabled]="isUploading">
+            Select CSV File
+          </button>
+
+          @if (selectedFile) {
+            <div class="selected-file">
+              <span>📄 {{ selectedFile.name }}</span>
+              <button class="btn btn-primary" (click)="uploadFile()" [disabled]="isUploading">
+                @if (isUploading) {
+                  <span>Uploading...</span>
+                } @else {
+                  <span>Upload</span>
+                }
+              </button>
+            </div>
+          }
+        </div>
+
+        @if (successMessage) {
+          <div class="success-message alert">
+            {{ successMessage }}
+          </div>
+        }
+
+        @if (errorMessage) {
+          <div class="error-message alert">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <div class="sample-format">
+          <h3>Sample CSV Format:</h3>
+          <pre>
+name,phone,groupName,notes
+John Doe,+1234567890,Family,Vegetarian
+Jane Smith,+0987654321,Friends,</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+

@@ -1,0 +1,21 @@
+rules:
+  code_style:
+    naming:
+      variables: descriptive
+      functions: verbs
+    control_flow:
+      prefer_guard_clauses: true
+      avoid_nested_try_catch: true
+    comments:
+      only_non_obvious: true
+  reviews:
+    require_tests_for_business_logic: true
+    block_on_lint_errors: true
+  commit:
+    conventional_commits: true
+  tooling:
+    frontend_package_manager: npm
+    java_version: 21
+    build_tools: [maven, gradle]
+
+

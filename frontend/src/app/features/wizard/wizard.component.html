@@ -1,0 +1,126 @@
+<div class="wizard-container">
+  <div class="wizard-card">
+    <div class="wizard-header">
+      <h1>Welcome to K-Wed!</h1>
+      <p>Let's set up your first event</p>
+      <button class="skip-btn" (click)="skipWizard()">Skip for now →</button>
+    </div>
+
+    <div class="wizard-progress">
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="(currentStep / totalSteps) * 100"></div>
+      </div>
+      <span class="progress-text">Step {{ currentStep }} of {{ totalSteps }}</span>
+    </div>
+
+    <form [formGroup]="eventForm" (ngSubmit)="submitEvent()">
+      @if (currentStep === 1) {
+        <div class="wizard-step">
+          <h2>Event Details</h2>
+          <p>Tell us about your event</p>
+
+          <div class="form-group">
+            <label for="eventName">Event Name *</label>
+            <input
+              id="eventName"
+              type="text"
+              formControlName="eventName"
+              placeholder="e.g., Wedding Reception"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="eventDate">Event Date *</label>
+            <input
+              id="eventDate"
+              type="date"
+              formControlName="eventDate"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location *</label>
+            <input
+              id="location"
+              type="text"
+              formControlName="location"
+              placeholder="e.g., Grand Hotel Ballroom"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description (Optional)</label>
+            <textarea
+              id="description"
+              formControlName="description"
+              placeholder="Add any additional details about your event"
+            ></textarea>
+          </div>
+
+          <div class="wizard-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="nextStep()"
+              [disabled]="eventForm.get('eventName')?.invalid || eventForm.get('eventDate')?.invalid || eventForm.get('location')?.invalid"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (currentStep === 2) {
+        <div class="wizard-step">
+          <h2>Review & Create</h2>
+          <p>Review your event details</p>
+
+          <div class="review-section">
+            <div class="review-item">
+              <strong>Event Name:</strong>
+              <span>{{ eventForm.get('eventName')?.value }}</span>
+            </div>
+            <div class="review-item">
+              <strong>Date:</strong>
+              <span>{{ eventForm.get('eventDate')?.value | date: 'fullDate' }}</span>
+            </div>
+            <div class="review-item">
+              <strong>Location:</strong>
+              <span>{{ eventForm.get('location')?.value }}</span>
+            </div>
+            @if (eventForm.get('description')?.value) {
+              <div class="review-item">
+                <strong>Description:</strong>
+                <span>{{ eventForm.get('description')?.value }}</span>
+              </div>
+            }
+          </div>
+
+          @if (errorMessage) {
+            <div class="error-message alert">
+              {{ errorMessage }}
+            </div>
+          }
+
+          <div class="wizard-actions">
+            <button type="button" class="btn btn-secondary" (click)="previousStep()">
+              ← Back
+            </button>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="eventForm.invalid || isSubmitting"
+            >
+              @if (isSubmitting) {
+                <span>Creating Event...</span>
+              } @else {
+                <span>Create Event</span>
+              }
+            </button>
+          </div>
+        </div>
+      }
+    </form>
+  </div>
+</div>
+

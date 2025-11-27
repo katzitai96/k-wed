@@ -1,0 +1,108 @@
+<div class="guests-container">
+  <header class="guests-header">
+    <div class="container">
+      <div class="header-content">
+        <button class="btn btn-secondary" (click)="goBack()">← Back to Event</button>
+        <div class="actions">
+          <a [routerLink]="['/events', eventId, 'guests', 'import']" class="btn btn-secondary">
+            Import Guests
+          </a>
+          <button class="btn btn-primary" (click)="openAddForm()">Add Guest</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="guests-main">
+    <div class="container">
+      @if (errorMessage) {
+        <div class="error-message alert">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (showAddForm || showEditForm) {
+        <div class="guest-form">
+          <h2>{{ showAddForm ? 'Add Guest' : 'Edit Guest' }}</h2>
+          <form [formGroup]="guestForm" (ngSubmit)="showAddForm ? addGuest() : updateGuest()">
+            <div class="form-group">
+              <label for="name">Name *</label>
+              <input id="name" type="text" formControlName="name" />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone *</label>
+              <input id="phone" type="tel" formControlName="phone" placeholder="+1234567890" />
+            </div>
+
+            <div class="form-group">
+              <label for="groupName">Group Name</label>
+              <input id="groupName" type="text" formControlName="groupName" />
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Notes</label>
+              <textarea id="notes" formControlName="notes"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" (click)="cancelForm()">Cancel</button>
+              <button type="submit" class="btn btn-primary" [disabled]="guestForm.invalid">
+                {{ showAddForm ? 'Add Guest' : 'Update Guest' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      @if (isLoading) {
+        <div class="loading">
+          <p>Loading guests...</p>
+        </div>
+      } @else if (guests.length === 0) {
+        <div class="empty-state">
+          <h2>No Guests Yet</h2>
+          <p>Start adding guests to your event.</p>
+        </div>
+      } @else {
+        <div class="guests-table-container">
+          <table class="guests-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Group</th>
+                <th>Status</th>
+                <th>Party Size</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (guest of guests; track guest.id) {
+                <tr>
+                  <td>{{ guest.name }}</td>
+                  <td>{{ guest.phone }}</td>
+                  <td>{{ guest.groupName || '-' }}</td>
+                  <td>
+                    <span class="status-badge" [class]="getStatusClass(guest.rsvpStatus)">
+                      {{ guest.rsvpStatus }}
+                    </span>
+                  </td>
+                  <td>{{ guest.partySize || '-' }}</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-icon" (click)="openEditForm(guest)" title="Edit">✏️</button>
+                      <button class="btn-icon" (click)="sendMessage(guest)" title="Send Message">📤</button>
+                      <button class="btn-icon danger" (click)="deleteGuest(guest.id)" title="Delete">🗑️</button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </main>
+</div>
+
